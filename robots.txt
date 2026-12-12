@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Private booking desk and API
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /data/

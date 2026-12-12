@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean The World — Cleaning Beyond The Surface</title>
+  <meta name="description" content="Professional house cleaning, post-construction cleaning, laundry, sofa cleaning, and lawn care in Lagos. Book online in two minutes with Clean The World.">
+  <meta name="theme-color" content="#102A4C">
+  <meta property="og:title" content="Clean The World — Cleaning Beyond The Surface">
+  <meta property="og:description" content="A spotless space. A lighter you. Book trusted home and commercial cleaning in Lagos in under two minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo-clean-the-world.webp">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-living.webp" as="image" type="image/webp" fetchpriority="high">
+  <script src="assets/js/boot.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body id="top">
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/><path d="m5 17 .7 1.6L7.5 19l-1.8.7L5 21.5l-.7-1.8L2.5 19l1.8-.4Z"/></symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m3.34 7 17.32 10"/><path d="m20.66 7-17.32 10"/><path d="m9 4.5 3 2 3-2"/><path d="m9 19.5 3-2 3 2"/><path d="m4.3 10.6 3.5.5.6-3.5"/><path d="m19.7 13.4-3.5-.5-.6 3.5"/><path d="m4.3 13.4 3.5-.5.6 3.5"/><path d="m19.7 10.6-3.5.5-.6-3.5"/></symbol>
+    <symbol id="icon-house" viewBox="0 0 24 24"><path d="m3 10.5 9-7 9 7V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="icon-hammer" viewBox="0 0 24 24"><path d="m14 6 3-3 4 4-3 3z"/><path d="m16 7-9.5 9.5a2.1 2.1 0 0 1-3-3L13 4"/><path d="m18 15-3-3"/><path d="m8 16 2 2"/></symbol>
+    <symbol id="icon-washer" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M12 6h.01"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0"/></symbol>
+    <symbol id="icon-sofa" viewBox="0 0 24 24"><path d="M4 15v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><path d="M2 17a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3H2Z"/><path d="M6 15v-4M18 11v4"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 5-9 16-9 0 11-4 16-9 16Z"/><path d="M4 21c3-7 7-10 13-13"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9Z"/></symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M9.5 6C6.5 7.5 5 9.9 5 13v5h6v-6H8c0-2.1.8-3.4 2.6-4.4Zm10 0c-3 1.5-4.5 3.9-4.5 7v5h6v-6h-3c0-2.1.8-3.4 2.6-4.4Z"/></symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8H8a2.5 2.5 0 1 1 2.5-2.5C10.5 7.3 12 8 12 8Zm0 0h4a2.5 2.5 0 1 0-2.5-2.5C13.5 7.3 12 8 12 8Z"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 2s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5A8.4 8.4 0 1 1 20.5 11.6Z"/><path d="M8.3 7.8c-.4 0-.7.2-.9.5-.3.4-.9 1.1-.9 2.2 0 1.3 .9 2.5 1.1 2.7.2.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-2-.9c-.3-.1-.5-.1-.7.2l-1 1.2c-.2.2-.3.2-.6.1a6.9 6.9 0 0 1-3.4-3c-.2-.3 0-.5.2-.6l.7-.8c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5L9.2 8c-.1-.3-.3-.3-.5-.3Z"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.4L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="snowfield" id="snowfield" aria-hidden="true"></div>
+
+  <!-- Seasonal top bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Serving Lagos &amp; surrounding areas</p>
+      <div class="topbar-right">
+        <p class="topbar-promo" data-seasonal-ribbon>Festive offer · 15% off December cleans</p>
+        <button class="snow-toggle" id="snow-toggle" type="button" aria-pressed="false" title="Toggle snowfall">
+          <svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+          <span>Snow</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Clean The World — home">
+        <span class="brand-mark"><img src="assets/img/logo-emblem.jpg" alt="" width="515" height="470"></span>
+        <span class="brand-copy">
+          <strong>Clean The World</strong>
+          <span>Cleaning Beyond The Surface</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why us</a>
+        <a href="#process">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQs</a>
+        <a class="nav-mobile-cta" href="#booking">Book a clean <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+2348000000000" data-phone-link>
+          <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          <span data-phone-text>+234 800 000 0000</span>
+        </a>
+        <a class="btn btn-primary btn-sm header-cta" href="#booking">Book a clean <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+          <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+      <div class="hero-bubble hero-bubble-a" aria-hidden="true"></div>
+      <div class="hero-bubble hero-bubble-b" aria-hidden="true"></div>
+      <svg class="hero-snowflake" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="eyebrow-dot"></span>
+            Home &amp; commercial cleaning
+            <span class="eyebrow-rule"></span>
+            Lagos
+          </p>
+          <h1 id="hero-title" class="reveal reveal-delay-1">A spotless space.<br><span class="text-shimmer">A lighter you.</span></h1>
+          <p class="hero-lead reveal reveal-delay-2">Thoughtful, thorough cleaning that goes far beyond the surface. Vetted professionals, safe products, and one less thing on your list.</p>
+          <div class="hero-actions reveal reveal-delay-3">
+            <a class="btn btn-primary btn-lg" href="#booking">Book your clean <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            <a class="btn btn-ghost btn-lg" href="#services">Explore services <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
+          </div>
+          <div class="hero-proof reveal reveal-delay-4">
+            <div class="rating-block">
+              <span class="stars" aria-label="Rated 4.9 out of 5">
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </span>
+              <span><strong>4.9/5</strong> from 320+ clean homes</span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <p class="proof-assurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Vetted, insured &amp; background-checked</p>
+          </div>
+        </div>
+
+        <div class="hero-art reveal reveal-delay-2">
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="assets/img/hero-living.webp" alt="A bright, freshly cleaned living room with soft natural light" width="1600" height="1200" fetchpriority="high">
+          </div>
+          <div class="hero-ring" aria-hidden="true"></div>
+
+          <div class="season-seal seasonal" aria-label="Festive offer: 15% off December cleans">
+            <svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+            <span>Festive</span>
+            <strong>15% off</strong>
+            <small>December</small>
+          </div>
+
+          <div class="float-card rating-card">
+            <span class="float-icon float-icon-star"><svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg></span>
+            <div>
+              <strong>Beautifully clean</strong>
+              <span>“Like a brand-new home.”</span>
+            </div>
+          </div>
+
+          <div class="hero-inset">
+            <img src="assets/img/cleaner.webp" alt="A professional cleaner carefully cleaning a window" width="900" height="600" loading="lazy">
+          </div>
+
+          <div class="float-card slots-card">
+            <span class="float-icon float-icon-live"><span class="live-dot" aria-hidden="true"></span></span>
+            <div>
+              <strong>Next availability</strong>
+              <span>Tomorrow, from 8:00 am</span>
+            </div>
+          </div>
+
+          <div class="hero-spark hero-spark-a" aria-hidden="true">✦</div>
+          <div class="hero-spark hero-spark-b" aria-hidden="true">✦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip" aria-label="Why clients trust Clean The World">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>1,200+</strong>
+          <span>spaces refreshed</span>
+        </div>
+        <div class="trust-item">
+          <strong>98%</strong>
+          <span>clients rebook</span>
+        </div>
+        <div class="trust-item">
+          <strong>7-day</strong>
+          <span>happiness promise</span>
+        </div>
+        <div class="trust-item">
+          <strong>100%</strong>
+          <span>safe, considered products</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-dot"></span> What we do</p>
+            <h2 id="services-title" class="reveal">Every corner,<br><span class="text-gradient">covered.</span></h2>
+          </div>
+          <div class="section-head-side reveal">
+            <p>From the weekly reset to the once-in-a-while deep clean — one team, one standard. Choose a service to start your booking.</p>
+            <span class="season-chip seasonal"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Festive deep cleans are filling up</span>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <noscript><p class="noscript-note">Enable JavaScript to see live service pricing and book online — or call <a href="tel:+2348000000000">+234 800 000 0000</a>.</p></noscript>
+        </div>
+
+        <div class="extras-strip reveal">
+          <span class="extras-label"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg> Popular extras</span>
+          <span class="extra-pill">Inside fridge</span>
+          <span class="extra-pill">Inside oven</span>
+          <span class="extra-pill">Interior windows</span>
+          <span class="extra-pill">Curtains &amp; drapes</span>
+          <span class="extras-note">Add them in your booking — from ₦5,000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section class="section why-section" id="why-us" aria-labelledby="why-title">
+      <div class="container why-grid">
+        <div class="why-visual reveal">
+          <div class="why-photo-frame">
+            <img src="assets/img/cleaner.webp" alt="A Clean The World professional carefully cleaning a window" width="900" height="600" loading="lazy">
+          </div>
+          <div class="why-quote-card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-quote"></use></svg>
+            <p>We don't cut corners. We clean them.</p>
+            <span>The Clean The World standard</span>
+          </div>
+          <div class="why-badge">
+            <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+            <div><strong>7-day</strong><span>re-clean promise</span></div>
+          </div>
+          <div class="why-dots" aria-hidden="true"></div>
+        </div>
+
+        <div class="why-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> The Clean The World difference</p>
+          <h2 id="why-title" class="reveal">Considered in<br>every corner.</h2>
+          <p class="why-lead reveal">Cleaning isn't just about what you can see. We train for the details, use products we'd trust in our own homes, and treat your space like it matters — because it does.</p>
+
+          <div class="feature-grid">
+            <div class="feature reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></span>
+              <h3>People you can trust</h3>
+              <p>Every professional is background-checked, trained and fully insured.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg></span>
+              <h3>Safe around family</h3>
+              <p>Eco-conscious, kid- and pet-safe products chosen for your home.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg></span>
+              <h3>An honest price</h3>
+              <p>See your estimate upfront. No surprises when the invoice arrives.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg></span>
+              <h3>The shine guarantee</h3>
+              <p>Spotted something missed? We'll come back within seven days.</p>
+            </div>
+          </div>
+
+          <div class="why-footer reveal">
+            <a class="text-link" href="#booking">Experience the difference <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            <span class="why-footnote"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg> Details included — not an upsell.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <svg class="process-ornament" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+      <div class="container">
+        <div class="section-head section-head-light">
+          <div>
+            <p class="eyebrow eyebrow-light reveal"><span class="eyebrow-dot"></span> How it works</p>
+            <h2 id="process-title" class="reveal">Booked in minutes.<br>Breathe easier.</h2>
+          </div>
+          <div class="section-head-side reveal">
+            <p>No phone tag, no vague quotes. A simple booking flow with real availability and a price you can see.</p>
+            <span class="season-chip season-chip-gold seasonal"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Holiday slots move fast — book early</span>
+          </div>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step reveal">
+            <span class="process-number">01</span>
+            <span class="process-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg></span>
+            <h3>Tell us your space</h3>
+            <p>Pick a service, size and any extras. Your estimate updates as you go.</p>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-number">02</span>
+            <span class="process-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+            <h3>Choose a time</h3>
+            <p>See live availability, Monday to Saturday, and lock in the slot that suits you.</p>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-number">03</span>
+            <span class="process-icon"><svg class="icon" aria-hidden="true"><use href="#icon-droplet"></use></svg></span>
+            <h3>We work our magic</h3>
+            <p>Our vetted team arrives on time with every product and tool needed.</p>
+          </li>
+          <li class="process-step reveal">
+            <span class="process-number">04</span>
+            <span class="process-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+            <h3>Love it, guaranteed</h3>
+            <p>Walk into that unmistakable clean feeling — backed by our seven-day promise.</p>
+          </li>
+        </ol>
+
+        <div class="process-cta reveal">
+          <p>Ready when you are. Your first step takes about two minutes.</p>
+          <a class="btn btn-light" href="#booking">Start my booking <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal offer -->
+    <section class="section offer-section seasonal" id="offer" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="offer-card reveal">
+          <div class="offer-snowfall" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+          </div>
+          <div class="offer-copy">
+            <p class="eyebrow eyebrow-gold"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> A festive treat</p>
+            <h2 id="offer-title">Holiday-ready,<br>without lifting a finger.</h2>
+            <p>Guests arriving, year ending, to-do list growing? Give yourself the gift of a properly clean home. Save 15% on any service booked for a date in December.</p>
+            <div class="offer-actions">
+              <a class="btn btn-gold" href="#booking">Claim my festive clean <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              <span class="offer-code">Code <strong data-season-code>FESTIVE15</strong> — applied automatically</span>
+            </div>
+          </div>
+          <div class="offer-ornament" aria-hidden="true">
+            <div class="ornament-orbit"></div>
+            <div class="ornament-disc">
+              <svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+              <span>Save</span>
+              <strong>15%</strong>
+              <small>this December</small>
+            </div>
+            <div class="ornament-star star-one">✦</div>
+            <div class="ornament-star star-two">✧</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Kind words</p>
+            <h2 id="reviews-title" class="reveal">Clean homes.<br><span class="text-gradient">Happy people.</span></h2>
+          </div>
+          <div class="section-head-side reveal">
+            <div class="review-summary">
+              <span class="stars">
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+                <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              </span>
+              <p><strong>4.9 out of 5</strong><br>from 320+ reviews across Lagos</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <figure class="review-card reveal">
+            <svg class="review-quote" aria-hidden="true"><use href="#icon-quote"></use></svg>
+            <span class="stars">
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </span>
+            <blockquote>“The team arrived exactly on time, and our apartment has never looked or smelled this good. Even the skirting boards sparkled.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar-a">AO</span>
+              <span><strong>Amaka O.</strong><small>Lekki · House cleaning</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review-card review-card-featured reveal">
+            <svg class="review-quote" aria-hidden="true"><use href="#icon-quote"></use></svg>
+            <span class="stars">
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </span>
+            <blockquote>“After months of construction dust, they handed the house back spotless. We moved in the very next morning.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar-b">TA</span>
+              <span><strong>Tunde &amp; Bisi A.</strong><small>Ikoyi · Post-construction</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review-card reveal">
+            <svg class="review-quote" aria-hidden="true"><use href="#icon-quote"></use></svg>
+            <span class="stars">
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+              <svg class="icon icon-star" aria-hidden="true"><use href="#icon-star"></use></svg>
+            </span>
+            <blockquote>“My two sofas look brand new. The pet smell is completely gone, and the products didn't bother my toddler at all.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar-c">SK</span>
+              <span><strong>Sarah K.</strong><small>Victoria Island · Sofa cleaning</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section booking-section" id="booking" aria-labelledby="booking-title">
+      <div class="booking-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="booking-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Book online</p>
+          <h2 id="booking-title">Two minutes now.<br><span class="text-gradient">A fresher space later.</span></h2>
+          <p class="booking-lead">Pick your service and a time that works. You'll see a live estimate, and we'll confirm the final details personally. No payment needed today.</p>
+          <div class="booking-assurances">
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> Real-time availability</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg> No payment now</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg> Free reschedule up to 24h</span>
+          </div>
+        </div>
+
+        <div class="booking-shell" id="booking-shell">
+          <div class="booking-form-panel reveal">
+            <form id="booking-form" novalidate>
+              <ol class="stepper" aria-label="Booking progress">
+                <li class="step-dot is-active" data-step-dot="1">
+                  <span class="step-dot-num">1</span>
+                  <span class="step-dot-copy"><small>Step 1</small><strong>Your service</strong></span>
+                </li>
+                <li class="step-dot" data-step-dot="2">
+                  <span class="step-dot-num">2</span>
+                  <span class="step-dot-copy"><small>Step 2</small><strong>Date &amp; time</strong></span>
+                </li>
+                <li class="step-dot" data-step-dot="3">
+                  <span class="step-dot-num">3</span>
+                  <span class="step-dot-copy"><small>Step 3</small><strong>Your details</strong></span>
+                </li>
+                <li class="stepper-progress" aria-hidden="true"><span id="stepper-bar"></span></li>
+              </ol>
+
+              <div class="form-step is-active" data-step="1">
+                <div class="form-step-heading">
+                  <h3>What can we clean for you?</h3>
+                  <p>Choose one service to start. You can add extras further down.</p>
+                </div>
+
+                <div class="service-picker" id="service-options" role="radiogroup" aria-label="Choose a service"></div>
+
+                <div class="field-block">
+                  <span class="field-label" id="size-label">How big is your space?</span>
+                  <div class="chip-group" id="size-options" role="radiogroup" aria-labelledby="size-label"></div>
+                  <p class="field-help" id="size-help">Not sure? Choose the closest option — we'll confirm before the visit.</p>
+                </div>
+
+                <div class="field-block" id="addons-block">
+                  <span class="field-label">A little extra? <small>Optional</small></span>
+                  <div class="addon-grid" id="addon-options"></div>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="2">
+                <div class="form-step-heading">
+                  <h3>When works for you?</h3>
+                  <p>We clean Monday to Saturday. Choose a date and see live availability.</p>
+                </div>
+
+                <div class="date-panel">
+                  <label class="field" for="booking-date">
+                    <span class="field-label">Pick a date</span>
+                    <span class="date-input-wrap">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                      <input type="date" id="booking-date" name="date" required>
+                    </span>
+                  </label>
+                  <div class="quick-dates" role="group" aria-label="Quick date choices">
+                    <span class="field-label">Quick picks</span>
+                    <div class="quick-date-row">
+                      <button type="button" class="quick-date" data-quick-date="1">Tomorrow</button>
+                      <button type="button" class="quick-date" data-quick-date="2">In 2 days</button>
+                      <button type="button" class="quick-date" data-quick-date="4">This weekend</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Choose a time</span>
+                  <div class="slot-group" id="slot-options" aria-label="Available times" role="radiogroup">
+                    <p class="slot-loading"><span class="spinner" aria-hidden="true"></span> Checking availability…</p>
+                  </div>
+                  <p class="field-help" id="slot-hint" role="status"></p>
+                </div>
+
+                <div class="field-block" id="frequency-block">
+                  <span class="field-label">How often? <small>Recurring visits save more</small></span>
+                  <div class="frequency-group" id="frequency-options" role="radiogroup" aria-label="Visit frequency"></div>
+                </div>
+              </div>
+
+              <div class="form-step" data-step="3">
+                <div class="form-step-heading">
+                  <h3>Almost sparkling.</h3>
+                  <p>Where should we bring the shine? We'll use these details to confirm your booking.</p>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field" for="customer-name">
+                    <span class="field-label">Full name <span class="req">*</span></span>
+                    <input type="text" id="customer-name" name="name" autocomplete="name" placeholder="e.g. Ada Okonkwo" maxlength="80" required>
+                  </label>
+                  <label class="field" for="customer-phone">
+                    <span class="field-label">Phone / WhatsApp <span class="req">*</span></span>
+                    <input type="tel" id="customer-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. 0801 234 5678" maxlength="24" required>
+                  </label>
+                  <label class="field field-full" for="customer-email">
+                    <span class="field-label">Email <small>Optional — for your confirmation</small></span>
+                    <input type="email" id="customer-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="120">
+                  </label>
+                  <label class="field field-full" for="customer-address">
+                    <span class="field-label">Service address <span class="req">*</span></span>
+                    <input type="text" id="customer-address" name="address" autocomplete="street-address" placeholder="Street, area, city" maxlength="220" required>
+                  </label>
+                  <label class="field field-full" for="customer-notes">
+                    <span class="field-label">Anything we should know? <small>Optional</small></span>
+                    <textarea id="customer-notes" name="notes" rows="3" maxlength="500" placeholder="Access notes, allergies, pets, a stubborn stain…"></textarea>
+                  </label>
+                </div>
+
+                <label class="consent">
+                  <input type="checkbox" id="customer-consent" name="consent" required>
+                  <span class="consent-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span>I'm happy for Clean The World to contact me about this booking. My details stay private.</span>
+                </label>
+
+                <div class="form-error" id="form-error" role="alert" hidden></div>
+              </div>
+
+              <div class="booking-actions">
+                <button type="button" class="btn btn-ghost" id="prev-step" disabled>
+                  <svg class="icon icon-flip" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Back
+                </button>
+                <button type="button" class="btn btn-primary" id="next-step">
+                  Continue <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </button>
+                <button type="submit" class="btn btn-primary is-hidden" id="submit-booking">
+                  Confirm my booking <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+                </button>
+              </div>
+
+              <p class="booking-footnote"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg> This is a request, not a payment. We'll confirm your slot by phone or WhatsApp.</p>
+            </form>
+          </div>
+
+          <aside class="quote-panel reveal" aria-label="Your estimate">
+            <div class="quote-card">
+              <div class="quote-head">
+                <div>
+                  <span class="quote-eyebrow">Your estimate</span>
+                  <strong id="quote-service">House cleaning</strong>
+                </div>
+                <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Live</span>
+              </div>
+
+              <div class="quote-details" id="quote-details"></div>
+              <dl class="quote-lines" id="quote-lines"></dl>
+
+              <div class="quote-total-row">
+                <span>Estimated total<small>Final price confirmed after review</small></span>
+                <strong id="quote-total">₦25,000</strong>
+              </div>
+
+              <div class="quote-season seasonal" id="quote-season">
+                <svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+                <span>December dates save <strong>15%</strong> automatically.</span>
+              </div>
+
+              <div class="quote-assurance">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Happiness guarantee</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg> No payment today</span>
+              </div>
+            </div>
+
+            <div class="quote-help">
+              <span class="quote-help-icon"><svg class="icon" aria-hidden="true"><use href="#icon-gift"></use></svg></span>
+              <p><strong>Hosting this Christmas?</strong> Add a festive deep clean and start the new year fresh.</p>
+            </div>
+
+            <p class="quote-contact">Prefer to talk? <a href="tel:+2348000000000" data-phone-link><span data-phone-text>+234 800 000 0000</span></a></p>
+          </aside>
+
+          <div class="booking-success" id="booking-success" hidden tabindex="-1" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Good to know</p>
+          <h2 id="faq-title" class="reveal">A few things,<br>answered.</h2>
+          <p class="reveal">Still curious about something? We're a message away — and a real person will reply.</p>
+          <a class="text-link reveal" href="mailto:hello@cleantheworld.com" data-email-link>Ask us anything <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          <div class="faq-detail seasonal">
+            <svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg>
+            <span>Holiday note: our last full cleaning day is 31 December. Festive slots are limited.</span>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>What's included in a house clean?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>Every standard clean covers dusting, vacuuming, mopping, kitchen surfaces, bathrooms, high-touch points and tidying. Deep cleans add skirting boards, door frames, vents and the fiddly places dust likes to hide. Extras like the fridge or oven interior are available in the booking form.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to provide cleaning products?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>Never. Our team arrives with professional equipment and products chosen to be effective and gentle around children and pets. If you have a product you'd prefer we use, just leave it out and mention it in your booking notes.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How does pricing work?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>The booking form gives you an instant estimate based on your service, size, extras and frequency. We review every request and confirm the final price before the visit — no surprises, no hidden charges. December bookings automatically receive 15% off.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I reschedule or cancel?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>Yes. Reschedule or cancel free of charge up to 24 hours before your visit by calling or messaging us. Within 24 hours we'll do our best to move things around, but a small fee may apply for team time already reserved.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which areas do you cover?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>We currently serve Lekki, Ikoyi, Victoria Island, Ikeja, Yaba, Surulere, Ajah and Gbagada — with surrounding areas on request. Not sure if you're in range? Send us a quick message with your area.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work through the holidays?<span class="faq-icon" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></summary>
+            <div class="faq-answer"><p>We do. We're booking festive cleans right up to 31 December, though slots go quickly. We're closed on Sundays, and on 25–26 December so our team can enjoy the holiday too. Book early to get the time you want.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-section">
+      <div class="container">
+        <div class="closing-card reveal">
+          <div class="closing-bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="eyebrow eyebrow-light"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg> Ready for the good part?</p>
+          <h2>Let's give you<br>your time back.</h2>
+          <p>Book a clean today and come home to that just-cleaned feeling.</p>
+          <a class="btn btn-light btn-lg" href="#booking">Book your clean <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="Clean The World — back to top">
+          <span class="brand-mark brand-mark-footer"><img src="assets/img/logo-emblem.jpg" alt="" width="515" height="470" loading="lazy"></span>
+          <span class="brand-copy">
+            <strong>Clean The World</strong>
+            <span>Cleaning Beyond The Surface</span>
+          </span>
+        </a>
+        <p>Thoughtful cleaning for homes, offices and new beginnings — across Lagos and beyond.</p>
+        <p class="footer-season seasonal"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Wishing you a sparkling festive season.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Clean The World on Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+          <a href="#" aria-label="Clean The World on Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="#" aria-label="Clean The World on X"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg></a>
+          <a href="https://wa.me/2348000000000" aria-label="Message Clean The World on WhatsApp" data-whatsapp-link><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Clean The World</a>
+        <a href="#process">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Book a clean</a>
+        <a href="#faq">FAQs</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Our services</h3>
+        <a href="#booking" data-footer-service="house">House cleaning</a>
+        <a href="#booking" data-footer-service="post-construction">Post-construction cleaning</a>
+        <a href="#booking" data-footer-service="laundry">Laundry services</a>
+        <a href="#booking" data-footer-service="sofa">Sofa &amp; couch cleaning</a>
+        <a href="#booking" data-footer-service="lawn">Lawn care &amp; fumigation</a>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h3>Say hello</h3>
+        <a href="tel:+2348000000000" data-phone-link><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg><span data-phone-text>+234 800 000 0000</span></a>
+        <a href="mailto:hello@cleantheworld.com" data-email-link><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg><span data-email-text>hello@cleantheworld.com</span></a>
+        <p><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><span data-address-text>Lekki Phase 1, Lagos, Nigeria</span></p>
+        <div class="footer-hours">
+          <svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
+          <span>
+            <span>Mon–Fri · 8am–6pm</span>
+            <span>Sat · 8am–5pm · Sun closed</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Clean The World. All rights reserved.</p>
+      <p class="footer-tagline">Cleaning beyond the surface — since day one.</p>
+      <div class="footer-meta">
+        <span class="footer-made seasonal"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Made for brighter holidays</span>
+        <a href="/admin.html" class="footer-admin">Team login</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
