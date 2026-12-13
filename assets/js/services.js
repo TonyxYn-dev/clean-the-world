@@ -9,11 +9,11 @@ export const BUSINESS = {
   currency: 'NGN',
   city: 'Lagos',
   region: 'Lagos & surrounding areas',
-  phoneDisplay: '+234 800 000 0000',
-  phoneHref: 'tel:+2348000000000',
-  whatsappNumber: '2348000000000',
-  email: 'hello@cleantheworld.com',
-  address: 'Lekki Phase 1, Lagos, Nigeria',
+  phoneDisplay: '+234 915 406 4903',
+  phoneHref: 'tel:+2349154064903',
+  whatsappNumber: '2349154064903',
+  email: 'cleantheworld426@gmail.com',
+  address: 'Lagos, Nigeria',
   hours: [
     { days: 'Monday – Friday', time: '8:00 am – 6:00 pm' },
     { days: 'Saturday', time: '8:00 am – 5:00 pm' },
@@ -21,9 +21,18 @@ export const BUSINESS = {
   ],
   serviceAreas: ['Lekki', 'Ikoyi', 'Victoria Island', 'Ikeja', 'Yaba', 'Surulere', 'Ajah', 'Gbagada'],
   socials: [
-    { label: 'Instagram', href: '#', icon: 'icon-instagram' },
-    { label: 'Facebook', href: '#', icon: 'icon-facebook' },
-    { label: 'X', href: '#', icon: 'icon-x' }
+    {
+      label: 'Instagram',
+      handle: '@cleantheworld0',
+      href: 'https://www.instagram.com/cleantheworld0/',
+      icon: 'icon-instagram'
+    },
+    {
+      label: 'TikTok',
+      handle: '@cleantheworld5',
+      href: 'https://www.tiktok.com/@cleantheworld5',
+      icon: 'icon-tiktok'
+    }
   ]
 };
 
@@ -49,13 +58,26 @@ export const SERVICES = [
     alt: 'A freshly cleaned, light-filled bathroom',
     tag: 'Most booked',
     blurb:
-      'Regular upkeep or a deep seasonal reset. Every room, surface and skirting board, finished with care.',
-    price: 25000,
+      'Normal upkeep from ₦15,000, or a top-to-bottom deep reset from ₦20,000. Every room, surface and skirting board, finished with care.',
+    price: 15000,
     unit: 'per visit',
     recurring: true,
+    variants: [
+      {
+        id: 'normal',
+        label: 'Normal clean',
+        note: 'Regular upkeep, dusting and a fresh surface clean'
+      },
+      {
+        id: 'deep',
+        label: 'Deep clean',
+        price: 20000,
+        note: 'Top-to-bottom reset for built-up grime and seasonal refresh'
+      }
+    ],
     includes: ['All rooms, kitchen & bathrooms', 'Dusting, vacuuming & mopping', 'High-touch points sanitised'],
     sizes: [
-      { id: 'studio-1', label: 'Studio / 1 bedroom', multiplier: 0.85 },
+      { id: 'studio-1', label: 'Studio / 1 bedroom', multiplier: 1 },
       { id: 'bed-2-3', label: '2–3 bedrooms', multiplier: 1 },
       { id: 'bed-4-5', label: '4–5 bedrooms', multiplier: 1.35 },
       { id: 'bed-6-plus', label: '6+ bedrooms', multiplier: 1.7 }
@@ -242,10 +264,19 @@ export function formatTime(time) {
  * Build a server-safe quote. Unknown ids fall back gracefully so a stale
  * browser tab cannot submit a price that does not exist.
  */
-export function calculateQuote({ serviceId, sizeId, frequencyId = 'one-time', addonIds = [], date } = {}) {
+export function calculateQuote({
+  serviceId,
+  sizeId,
+  variantId,
+  frequencyId = 'one-time',
+  addonIds = [],
+  date
+} = {}) {
   const service = serviceById(serviceId);
   if (!service) throw new Error('Unknown service');
 
+  const variant =
+    service.variants?.find((option) => option.id === variantId) || service.variants?.[0] || null;
   const size = service.sizes.find((option) => option.id === sizeId) || service.sizes[1] || service.sizes[0];
   const frequency =
     (service.recurring && FREQUENCIES.find((option) => option.id === frequencyId)) ||
@@ -256,7 +287,7 @@ export function calculateQuote({ serviceId, sizeId, frequencyId = 'one-time', ad
     (addon) => validAddonIds.includes(addon.id) && addon.services.includes(service.id)
   );
 
-  const serviceTotal = Math.round(service.price * size.multiplier);
+  const serviceTotal = Math.round((variant?.price ?? service.price) * size.multiplier);
   const addonTotal = addons.reduce((sum, addon) => sum + addon.price, 0);
   const frequencyDiscount = Math.round(serviceTotal * frequency.discount);
   const seasonalApplied = isSeasonActive(date);
@@ -268,10 +299,12 @@ export function calculateQuote({ serviceId, sizeId, frequencyId = 'one-time', ad
   return {
     serviceId: service.id,
     sizeId: size.id,
+    variantId: variant?.id || null,
     frequencyId: frequency.id,
     addonIds: addons.map((addon) => addon.id),
     service,
     size,
+    variant,
     frequency,
     addons,
     date,

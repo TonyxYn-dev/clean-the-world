@@ -38,6 +38,8 @@ const prevButton = $('#prev-step');
 const submitButton = $('#submit-booking');
 const stepperBar = $('#stepper-bar');
 const serviceOptions = $('#service-options');
+const variantOptions = $('#variant-options');
+const variantBlock = $('#variant-block');
 const sizeOptions = $('#size-options');
 const addonOptions = $('#addon-options');
 const addonsBlock = $('#addons-block');
@@ -58,6 +60,7 @@ let availabilityRequest = null;
 const state = {
   step: 1,
   serviceId: 'house',
+  variantId: '',
   sizeId: '',
   frequencyId: 'one-time',
   addonIds: [],
@@ -137,6 +140,16 @@ function fillBusinessDetails() {
   $$('[data-whatsapp-link]').forEach((link) => {
     link.href = `https://wa.me/${BUSINESS.whatsappNumber}`;
   });
+
+  const socials = $('[data-socials]');
+  if (socials) {
+    const links = BUSINESS.socials.map((social) => {
+      const iconName = social.icon.replace(/^icon-/, '');
+      return `<a href="${escapeHtml(social.href)}" target="_blank" rel="noopener" aria-label="${escapeHtml(BUSINESS.name)} on ${escapeHtml(social.label)}" title="${escapeHtml(social.handle || social.label)}">${icon(iconName)}</a>`;
+    }).join('');
+    socials.innerHTML = `${links}<a href="https://wa.me/${BUSINESS.whatsappNumber}" target="_blank" rel="noopener" aria-label="Message ${escapeHtml(BUSINESS.name)} on WhatsApp">${icon('whatsapp')}</a>`;
+  }
+
   const year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 }
@@ -208,8 +221,13 @@ function defaultSize(service) {
   return (service.sizes[1] || service.sizes[0]).id;
 }
 
+function defaultVariant(service) {
+  return service.variants?.[0]?.id || '';
+}
+
 function setInitialState() {
   const service = currentService();
+  state.variantId = defaultVariant(service);
   state.sizeId = defaultSize(service);
   state.frequencyId = 'one-time';
   state.addonIds = [];
@@ -243,6 +261,28 @@ function updateServiceSelection() {
     option.classList.toggle('is-selected', input.value === state.serviceId);
     input.checked = input.value === state.serviceId;
   });
+}
+
+function renderVariants() {
+  const service = currentService();
+  const variants = service.variants || [];
+  variantBlock.classList.toggle('is-hidden', variants.length < 2);
+  if (variants.length < 2) {
+    state.variantId = '';
+    variantOptions.innerHTML = '';
+    return;
+  }
+
+  if (!variants.some((variant) => variant.id === state.variantId)) {
+    state.variantId = defaultVariant(service);
+  }
+
+  variantOptions.innerHTML = variants.map((variant) => `
+    <label class="chip-option ${variant.id === state.variantId ? 'is-selected' : ''}">
+      <input type="radio" name="variant" value="${variant.id}" ${variant.id === state.variantId ? 'checked' : ''}>
+      <span class="variant-chip-copy"><span>${escapeHtml(variant.label)}</span><small>from ${escapeHtml(money(variant.price ?? service.price))}</small></span>
+    </label>
+  `).join('');
 }
 
 function renderSizes() {
@@ -298,6 +338,7 @@ function renderFrequencies() {
 
 function renderAllBookingControls() {
   renderServiceOptions();
+  renderVariants();
   renderSizes();
   renderAddons();
   renderFrequencies();
@@ -306,6 +347,7 @@ function renderAllBookingControls() {
 function getQuote() {
   return calculateQuote({
     serviceId: state.serviceId,
+    variantId: state.variantId,
     sizeId: state.sizeId,
     frequencyId: state.frequencyId,
     addonIds: state.addonIds,
@@ -318,9 +360,11 @@ function updateQuote() {
 
   quoteService.textContent = quote.service.name;
 
-  const chips = [
-    `<span class="quote-chip">${icon('users')} ${escapeHtml(quote.size.label)}</span>`
-  ];
+  const chips = [];
+  if (quote.variant) {
+    chips.push(`<span class="quote-chip">${icon('sparkles')} ${escapeHtml(quote.variant.label)}</span>`);
+  }
+  chips.push(`<span class="quote-chip">${icon('users')} ${escapeHtml(quote.size.label)}</span>`);
   if (state.date) {
     chips.push(`<span class="quote-chip">${icon('calendar')} ${escapeHtml(shortDate(state.date))}</span>`);
   }
@@ -333,7 +377,7 @@ function updateQuote() {
   quoteDetails.innerHTML = chips.join('');
 
   const lines = [
-    `<div class="quote-line"><dt>${escapeHtml(quote.service.name)} <span class="quote-line-muted">· ${escapeHtml(quote.size.label)}</span></dt><dd>${escapeHtml(money(quote.serviceTotal))}</dd></div>`
+    `<div class="quote-line"><dt>${escapeHtml(quote.service.name)}${quote.variant ? ` <span class="quote-line-muted">· ${escapeHtml(quote.variant.label)}</span>` : ''} <span class="quote-line-muted">· ${escapeHtml(quote.size.label)}</span></dt><dd>${escapeHtml(money(quote.serviceTotal))}</dd></div>`
   ];
   quote.addons.forEach((addon) => {
     lines.push(`<div class="quote-line"><dt>${escapeHtml(addon.name)}</dt><dd>${escapeHtml(money(addon.price))}</dd></div>`);
@@ -480,7 +524,14 @@ function validateStep(step) {
 
   if (step === 1) {
     if (!serviceById(state.serviceId)) message = 'Please choose a service.';
-    else if (!currentService().sizes.some((size) => size.id === state.sizeId)) message = 'Please choose your space size.';
+    else if (
+      currentService().variants?.length &&
+      !currentService().variants.some((variant) => variant.id === state.variantId)
+    ) {
+      message = 'Please choose a clean type.';
+    } else if (!currentService().sizes.some((size) => size.id === state.sizeId)) {
+      message = 'Please choose your space size.';
+    }
   }
 
   if (step === 2) {
@@ -585,7 +636,7 @@ function whatsappMessage(booking) {
     `Hello ${BUSINESS.name}! I've just booked online and would love to confirm.`,
     '',
     `Reference: ${booking.reference}`,
-    `Service: ${booking.serviceName} (${booking.sizeLabel})`,
+    `Service: ${booking.serviceName}${booking.variantLabel ? ` — ${booking.variantLabel}` : ''} (${booking.sizeLabel})`,
     `Date: ${formatDateLong(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}`,
     `Estimate: ${booking.totalLabel}`,
     `Name: ${booking.name}`,
@@ -605,7 +656,7 @@ function calendarFile(booking) {
   const stampLocal = (date) =>
     `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}T${String(date.getUTCHours()).padStart(2, '0')}${String(date.getUTCMinutes()).padStart(2, '0')}00`;
   const description = [
-    `${booking.serviceName} for Clean The World.`,
+    `${booking.serviceName}${booking.variantLabel ? ` — ${booking.variantLabel}` : ''} for Clean The World.`,
     `Booking reference: ${booking.reference}`,
     `Estimate: ${booking.totalLabel}`,
     'We will confirm your slot by phone or WhatsApp.'
@@ -655,7 +706,7 @@ function renderSuccess(booking) {
     <p class="success-sub">Thank you, ${escapeHtml(booking.name.split(' ')[0])}. We'll confirm your slot by phone or WhatsApp shortly. Nothing to pay today.</p>
     <span class="success-ref">Booking reference <strong>${escapeHtml(booking.reference)}</strong></span>
     <dl class="success-summary">
-      <div><dt>Service</dt><dd>${escapeHtml(booking.serviceName)}</dd></div>
+      <div><dt>Service</dt><dd>${escapeHtml(booking.serviceName)}${booking.variantLabel ? `<br>${escapeHtml(booking.variantLabel)}` : ''}</dd></div>
       <div><dt>When</dt><dd>${escapeHtml(shortDate(booking.date))}<br>${escapeHtml(booking.timeLabel || formatTime(booking.time))}</dd></div>
       <div><dt>Size</dt><dd>${escapeHtml(booking.sizeLabel)}${booking.frequencyLabel !== 'One-time' ? `<br>${escapeHtml(booking.frequencyLabel)}` : ''}</dd></div>
       <div><dt>Estimate</dt><dd>${escapeHtml(booking.totalLabel)}</dd></div>
@@ -694,6 +745,7 @@ async function submitBooking() {
 
   const payload = {
     serviceId: state.serviceId,
+    variantId: state.variantId,
     sizeId: state.sizeId,
     frequencyId: currentService().recurring ? state.frequencyId : 'one-time',
     addonIds: state.addonIds,
@@ -759,12 +811,14 @@ function selectService(serviceId, { scroll = true } = {}) {
   }
 
   state.serviceId = service.id;
+  state.variantId = defaultVariant(service);
   state.sizeId = defaultSize(service);
   state.frequencyId = 'one-time';
   state.addonIds = state.addonIds.filter((id) =>
     ADDONS.some((addon) => addon.id === id && addon.services.includes(service.id))
   );
   updateServiceSelection();
+  renderVariants();
   renderSizes();
   renderAddons();
   renderFrequencies();
@@ -833,6 +887,17 @@ function setupEvents() {
   // Service select
   serviceOptions.addEventListener('change', (event) => {
     if (event.target.name === 'service') selectService(event.target.value, { scroll: false });
+  });
+
+  // Clean type (normal vs deep)
+  variantOptions.addEventListener('change', (event) => {
+    if (event.target.name !== 'variant') return;
+    state.variantId = event.target.value;
+    $$('.chip-option', variantOptions).forEach((option) => {
+      option.classList.toggle('is-selected', $('input', option).value === state.variantId);
+    });
+    updateQuote();
+    clearErrors();
   });
 
   // Size select

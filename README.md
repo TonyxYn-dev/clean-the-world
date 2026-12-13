@@ -49,6 +49,7 @@ Bookings are written atomically to `data/bookings.json`. Back that file up and k
 ## What's included
 
 - **Five bookable services** — house cleaning, post-construction cleaning, laundry, sofa & couch cleaning, and lawn care & fumigation.
+- **Normal and deep house cleans** — normal cleaning from ₦15,000 and deep cleaning from ₦20,000, with both tiers scaled by the size of the space.
 - **Three-step wizard** — service and extras → date/time and visit frequency → contact details. Live estimate on every step.
 - **Server-side re-pricing** — the browser never decides the final price. The server validates every id and recalculates the quote with the shared pricing engine.
 - **Availability** — five arrival windows per day, two bookings per slot. Sundays are closed. Bookings open from tomorrow through 60 days ahead, Africa/Lagos time.
@@ -86,13 +87,13 @@ tests/                   Node test-runner suites for pricing and the API
 Edit **`assets/js/services.js`** — it is the single source of truth for both the browser and the server:
 
 - `BUSINESS` — name, tagline, phone, WhatsApp number, email, address, opening hours, service areas and social links.
-- `SERVICES` — names, blurbs, base prices, size multipliers, add-ons and whether a service supports recurring visits.
+- `SERVICES` — names, blurbs, base prices, optional clean-type variants, size multipliers, add-ons and whether a service supports recurring visits.
 - `ADDONS` — extras and which services they belong to.
 - `FREQUENCIES` — recurring options and their discounts.
 - `SEASONAL` — offer dates, discount, code, copy and ribbon. Set `enabled: false` to switch the offer and seasonal pricing off.
 - `SLOT_TIMES`, `SLOT_CAPACITY`, `BOOKING_WINDOW_DAYS` — diary behaviour.
 
-> **Replace the placeholders before launch.** The phone `+234 800 000 0000`, WhatsApp `2348000000000`, email `hello@cleantheworld.com`, address `Lekki Phase 1, Lagos, Nigeria`, social links and all prices are demo values. Update them in `BUSINESS`/`SERVICES`, then check every page.
+> **Brand details are live.** WhatsApp and phone: `+234 915 406 4903`; email: `cleantheworld426@gmail.com`; Instagram: `@cleantheworld0`; TikTok: `@cleantheworld5`. The address is shown as `Lagos, Nigeria` — add a full street address in `BUSINESS.address` if you want one published. House cleaning starts at ₦15,000 for a normal clean and ₦20,000 for a deep clean; the size multiplier applies to both.
 
 Copy, imagery and section content live in `index.html`; visual tokens (navy, ice blue, gold, radii, shadows) live at the top of `assets/css/styles.css` and `assets/css/admin.css`. The logo assets are `assets/img/logo-emblem.jpg`, `logo-clean-the-world.webp` and `favicon.png`.
 
@@ -117,6 +118,7 @@ Returns `closed`, `capacity` and the slot list with `time`, `label`, `remaining`
 ```json
 {
   "serviceId": "house",
+  "variantId": "normal",
   "sizeId": "bed-2-3",
   "frequencyId": "weekly",
   "addonIds": ["oven"],

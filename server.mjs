@@ -231,6 +231,8 @@ function publicBooking(booking) {
     timeLabel: formatTime(booking.time),
     serviceId: booking.serviceId,
     serviceName: booking.serviceName,
+    variantId: booking.variantId || null,
+    variantLabel: booking.variantLabel || null,
     sizeLabel: booking.sizeLabel,
     frequencyLabel: booking.frequencyLabel,
     addons: booking.addons.map((addon) => ({ id: addon.id, name: addon.name, price: addon.price })),
@@ -305,6 +307,11 @@ async function handleApi(req, res, url) {
     const sizeId = text(body.sizeId, 60);
     if (service && !service.sizes.some((size) => size.id === sizeId)) errors.push('Choose a valid size.');
 
+    const variantId = text(body.variantId, 40) || service?.variants?.[0]?.id || '';
+    if (service?.variants && !service.variants.some((variant) => variant.id === variantId)) {
+      errors.push('Choose a valid clean type.');
+    }
+
     const requestedFrequency = text(body.frequencyId, 40) || 'one-time';
     const frequencyAllowed = !service || !service.recurring || requestedFrequency === 'one-time'
       ? FREQUENCIES.some((frequency) => frequency.id === 'one-time')
@@ -368,6 +375,7 @@ async function handleApi(req, res, url) {
       const quote = calculateQuote({
         serviceId: service.id,
         sizeId,
+        variantId,
         frequencyId: service.recurring ? requestedFrequency : 'one-time',
         addonIds,
         date
@@ -382,6 +390,8 @@ async function handleApi(req, res, url) {
         time,
         serviceId: service.id,
         serviceName: service.name,
+        variantId: quote.variantId,
+        variantLabel: quote.variant?.label || null,
         sizeId: quote.sizeId,
         sizeLabel: quote.size.label,
         frequencyId: quote.frequencyId,

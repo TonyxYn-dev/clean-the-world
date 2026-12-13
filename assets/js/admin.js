@@ -415,6 +415,7 @@ function getFilteredBookings() {
       booking.email,
       booking.address,
       booking.serviceName,
+      booking.variantLabel,
       booking.sizeLabel
     ].join(' ').toLowerCase();
     return haystack.includes(query);
@@ -455,7 +456,7 @@ function rowMarkup(booking) {
       </span>
       <span class="cell cell-service">
         <strong>${escapeHtml(booking.serviceName)}</strong>
-        <small>${escapeHtml(booking.sizeLabel)}${escapeHtml(frequency)}</small>
+        <small>${booking.variantLabel ? `${escapeHtml(booking.variantLabel)} · ` : ''}${escapeHtml(booking.sizeLabel)}${escapeHtml(frequency)}</small>
       </span>
       <span class="cell cell-when">
         <strong>${escapeHtml(formatDay(booking.date))}${isToday ? '<em class="today-tag">Today</em>' : ''}</strong>
@@ -509,7 +510,7 @@ function summaryText(booking) {
   const lines = [
     `Clean The World — booking ${booking.reference}`,
     `Status: ${STATUS_LABELS[booking.status] || booking.status}`,
-    `Service: ${booking.serviceName} · ${booking.sizeLabel}${booking.frequencyLabel && booking.frequencyLabel !== 'One-time' ? ` · ${booking.frequencyLabel}` : ''}`,
+    `Service: ${booking.serviceName}${booking.variantLabel ? ` · ${booking.variantLabel}` : ''} · ${booking.sizeLabel}${booking.frequencyLabel && booking.frequencyLabel !== 'One-time' ? ` · ${booking.frequencyLabel}` : ''}`,
     `When: ${formatFullDate(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}`,
     '',
     `Guest: ${booking.name}`,
@@ -529,9 +530,9 @@ function detailMarkup(booking) {
   const extras = Array.isArray(booking.addons) ? booking.addons : [];
   const quote = booking.quote || {};
   const firstName = String(booking.name || '').trim().split(/\s+/)[0] || 'there';
-  const waMessage = `Hello ${firstName}, this is Clean The World about your booking ${booking.reference} for ${booking.serviceName} on ${formatFullDate(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}.`;
+  const waMessage = `Hello ${firstName}, this is Clean The World about your booking ${booking.reference} for ${booking.serviceName}${booking.variantLabel ? ` (${booking.variantLabel})` : ''} on ${formatFullDate(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}.`;
   const emailSubject = `Clean The World booking ${booking.reference}`;
-  const emailBody = `Hello ${firstName},\n\nThis is Clean The World about your booking ${booking.reference}.\n\nService: ${booking.serviceName} (${booking.sizeLabel})\nWhen: ${formatFullDate(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}\nEstimate: ${booking.totalLabel || money(quote.total || 0)}\n\nThank you!`;
+  const emailBody = `Hello ${firstName},\n\nThis is Clean The World about your booking ${booking.reference}.\n\nService: ${booking.serviceName}${booking.variantLabel ? ` — ${booking.variantLabel}` : ''} (${booking.sizeLabel})\nWhen: ${formatFullDate(booking.date)} at ${booking.timeLabel || formatTime(booking.time)}\nEstimate: ${booking.totalLabel || money(quote.total || 0)}\n\nThank you!`;
 
   const addonLines = extras.length
     ? extras.map((addon) => `
@@ -543,7 +544,7 @@ function detailMarkup(booking) {
     : '<div class="detail-addon"><span>No extras</span><span>—</span></div>';
 
   const quoteLines = [
-    `<div class="detail-quote-line"><span>${escapeHtml(booking.serviceName)} · ${escapeHtml(booking.sizeLabel)}</span><span>${escapeHtml(money(quote.serviceTotal || 0))}</span></div>`
+    `<div class="detail-quote-line"><span>${escapeHtml(booking.serviceName)}${booking.variantLabel ? ` · ${escapeHtml(booking.variantLabel)}` : ''} · ${escapeHtml(booking.sizeLabel)}</span><span>${escapeHtml(money(quote.serviceTotal || 0))}</span></div>`
   ];
   if (extras.length) {
     quoteLines.push(`<div class="detail-quote-line"><span>Extras</span><span>${escapeHtml(money(quote.addonTotal || 0))}</span></div>`);
@@ -613,6 +614,10 @@ function detailMarkup(booking) {
               <dt>Service</dt>
               <dd>${escapeHtml(booking.serviceName)}</dd>
             </div>
+            ${booking.variantLabel ? `<div class="detail-row">
+              <dt>Clean type</dt>
+              <dd>${escapeHtml(booking.variantLabel)}</dd>
+            </div>` : ''}
             <div class="detail-row">
               <dt>Size</dt>
               <dd>${escapeHtml(booking.sizeLabel)}</dd>
@@ -799,7 +804,7 @@ function exportCsv() {
 
   const header = [
     'Reference', 'Status', 'Date', 'Time', 'Guest', 'Phone', 'Email', 'Address',
-    'Service', 'Size', 'Frequency', 'Add-ons', 'Estimate (NGN)', 'Requested at'
+    'Service', 'Clean type', 'Size', 'Frequency', 'Add-ons', 'Estimate (NGN)', 'Requested at'
   ];
   const lines = [header.map(csvCell).join(',')];
 
@@ -814,6 +819,7 @@ function exportCsv() {
       booking.email || '',
       booking.address || '',
       booking.serviceName,
+      booking.variantLabel || '',
       booking.sizeLabel,
       booking.frequencyLabel || 'One-time',
       (booking.addons || []).map((addon) => addon.name).join('; '),

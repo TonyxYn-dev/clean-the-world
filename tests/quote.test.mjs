@@ -26,12 +26,29 @@ test('quote: one-time house clean applies the December offer to the service subt
     date: '2026-12-14'
   });
 
-  assert.equal(quote.serviceTotal, 25000);
+  assert.equal(quote.serviceTotal, 15000);
+  assert.equal(quote.variantId, 'normal');
   assert.equal(quote.addonTotal, 0);
   assert.equal(quote.frequencyDiscount, 0);
   assert.equal(quote.seasonalApplied, true);
-  assert.equal(quote.seasonalDiscount, 3750);
-  assert.equal(quote.total, 21250);
+  assert.equal(quote.seasonalDiscount, 2250);
+  assert.equal(quote.total, 12750);
+});
+
+test('quote: deep clean uses its own from-price before size and seasonal discounts', () => {
+  const quote = calculateQuote({
+    serviceId: 'house',
+    variantId: 'deep',
+    sizeId: 'studio-1',
+    frequencyId: 'one-time',
+    addonIds: [],
+    date: '2026-12-14'
+  });
+
+  assert.equal(quote.variantId, 'deep');
+  assert.equal(quote.serviceTotal, 20000);
+  assert.equal(quote.seasonalDiscount, 3000);
+  assert.equal(quote.total, 17000);
 });
 
 test('quote: recurring discount is applied before the festive discount', () => {
@@ -43,13 +60,13 @@ test('quote: recurring discount is applied before the festive discount', () => {
     date: '2026-12-14'
   });
 
-  assert.equal(quote.serviceTotal, 25000);
+  assert.equal(quote.serviceTotal, 15000);
   assert.equal(quote.addonTotal, 6000);
-  assert.equal(quote.frequencyDiscount, 3750);
+  assert.equal(quote.frequencyDiscount, 2250);
   assert.equal(quote.frequency.discount, FREQUENCIES.find((entry) => entry.id === 'weekly').discount);
-  // 15% of (25,000 + 6,000) = 4,650
-  assert.equal(quote.seasonalDiscount, 4650);
-  assert.equal(quote.total, 22600);
+  // 15% of (15,000 + 6,000) = 3,150
+  assert.equal(quote.seasonalDiscount, 3150);
+  assert.equal(quote.total, 15600);
 });
 
 test('quote: festive discount does not apply outside December', () => {
@@ -61,11 +78,11 @@ test('quote: festive discount does not apply outside December', () => {
     date: '2027-03-15'
   });
 
-  assert.equal(quote.serviceTotal, 33750);
-  assert.equal(quote.frequencyDiscount, 3375);
+  assert.equal(quote.serviceTotal, 20250);
+  assert.equal(quote.frequencyDiscount, 2025);
   assert.equal(quote.seasonalApplied, false);
   assert.equal(quote.seasonalDiscount, 0);
-  assert.equal(quote.total, 30375);
+  assert.equal(quote.total, 18225);
 });
 
 test('quote: non-recurring services ignore a recurring frequency', () => {
@@ -132,7 +149,7 @@ test('formatting: times, long dates and naira amounts', () => {
   assert.equal(formatTime('12:00'), '12:00 pm');
   assert.equal(formatTime('16:30'), '4:30 pm');
   assert.equal(formatDateLong('2026-12-14'), 'Mon, 14 December 2026');
-  assert.match(money(21250), /21,250/);
+  assert.match(money(12750), /12,750/);
   assert.equal(SLOT_CAPACITY, 2);
   assert.ok(ADDONS.every((addon) => addon.services.length > 0));
   assert.equal(serviceById('sofa').name, 'Sofa & couch cleaning');

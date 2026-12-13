@@ -2802,6 +2802,25 @@ html.js .reveal-delay-4 { transition-delay: 0.28s; }
   color: var(--white);
 }
 
+.chip-option small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.68;
+}
+
+#variant-options .chip-option {
+  flex: 1 1 180px;
+  justify-content: space-between;
+}
+
+#variant-options .variant-chip-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
 .chip-option:has(input:focus-visible) {
   outline: 3px solid rgba(36, 168, 220, 0.5);
   outline-offset: 2px;

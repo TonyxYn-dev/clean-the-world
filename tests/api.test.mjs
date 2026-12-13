@@ -49,6 +49,8 @@ function seedBooking(reference, date, time, requestId) {
     time,
     serviceId: 'house',
     serviceName: 'House cleaning',
+    variantId: 'normal',
+    variantLabel: 'Normal clean',
     sizeId: 'bed-2-3',
     sizeLabel: '2–3 bedrooms',
     frequencyId: 'one-time',
@@ -63,12 +65,12 @@ function seedBooking(reference, date, time, requestId) {
       consent: true
     },
     quote: {
-      serviceTotal: 25000,
+      serviceTotal: 15000,
       addonTotal: 0,
       frequencyDiscount: 0,
       seasonalApplied: true,
-      seasonalDiscount: 3750,
-      total: 21250,
+      seasonalDiscount: 2250,
+      total: 12750,
       currency: 'NGN'
     },
     source: 'website'
@@ -159,6 +161,7 @@ test('booking API end-to-end', async (t) => {
 
     const validBooking = {
       serviceId: 'house',
+      variantId: 'normal',
       sizeId: 'bed-2-3',
       frequencyId: 'weekly',
       addonIds: ['oven'],
@@ -187,6 +190,20 @@ test('booking API end-to-end', async (t) => {
 
     let createdReference = '';
 
+    await t.test('rejects an invalid clean type', async () => {
+      const { response, payload } = await api('/api/bookings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...validBooking,
+          variantId: 'not-a-clean-type',
+          requestId: 'api-bad-variant'
+        })
+      });
+      assert.equal(response.status, 422);
+      assert.match(payload.error, /clean type/i);
+    });
+
     await t.test('creates a booking and re-prices on the server', async () => {
       const { response, payload } = await api('/api/bookings', {
         method: 'POST',
@@ -198,6 +215,8 @@ test('booking API end-to-end', async (t) => {
       assert.equal(payload.ok, true);
       assert.match(payload.booking.reference, /^CTW-[A-Z0-9]{3,}$/);
       assert.equal(payload.booking.status, 'pending');
+      assert.equal(payload.booking.variantId, 'normal');
+      assert.equal(payload.booking.variantLabel, 'Normal clean');
       assert.equal(payload.booking.email, undefined, 'public response must not leak contact details');
 
       const expected = calculateQuote({
@@ -287,7 +306,7 @@ test('booking API end-to-end', async (t) => {
         addonIds: ['oven'],
         date
       });
-      assert.equal(payload.stats.estimatedValue, 21250 * 2 + expected.total);
+      assert.equal(payload.stats.estimatedValue, 12750 * 2 + expected.total);
     });
 
     await t.test('admin status updates are validated and persisted', async () => {
