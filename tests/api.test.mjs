@@ -60,7 +60,7 @@ function seedBooking(reference, date, time, requestId) {
       name: `Seed ${reference}`,
       phone: '0803 000 0000',
       email: `${reference.toLowerCase()}@example.com`,
-      address: '1 Seed Street, Lekki, Lagos',
+      address: '1 Seed Street, Nsukka, Enugu',
       notes: 'Seeded by the test suite.',
       consent: true
     },
@@ -170,7 +170,7 @@ test('booking API end-to-end', async (t) => {
       name: 'API Test Guest',
       phone: '+234 803 555 0199',
       email: 'api@example.com',
-      address: '1 Test Close, Lekki, Lagos',
+      address: '1 Test Close, Nsukka, Enugu',
       notes: 'Please call on arrival.',
       consent: true,
       requestId: 'api-valid-1'
@@ -293,7 +293,7 @@ test('booking API end-to-end', async (t) => {
 
       const created = payload.bookings.find((booking) => booking.reference === createdReference);
       assert.equal(created.email, 'api@example.com');
-      assert.equal(created.address, '1 Test Close, Lekki, Lagos');
+      assert.equal(created.address, '1 Test Close, Nsukka, Enugu');
       assert.equal(created.notes, 'Please call on arrival.');
       assert.equal(created.consent, true);
       assert.equal(created.source, 'website');
@@ -356,8 +356,17 @@ test('booking API end-to-end', async (t) => {
       assert.match(admin.headers.get('content-security-policy'), /script-src 'self'/);
       assert.equal(admin.headers.get('x-frame-options'), 'DENY');
 
+      const adminSlash = await fetch(`${baseUrl}/admin/`);
+      assert.equal(adminSlash.status, 200);
+
       const privateData = await fetch(`${baseUrl}/data/bookings.json`);
       assert.equal(privateData.status, 404);
+
+      const serverSource = await fetch(`${baseUrl}/server.mjs`);
+      assert.equal(serverSource.status, 404);
+
+      const storeSource = await fetch(`${baseUrl}/lib/store.mjs`);
+      assert.equal(storeSource.status, 404);
     });
   } finally {
     child.kill('SIGTERM');

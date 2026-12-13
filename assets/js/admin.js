@@ -186,7 +186,7 @@ function todayLabel() {
     month: 'long',
     year: 'numeric',
     timeZone: 'Africa/Lagos'
-  }).format(new Date()) + ' · Lagos';
+  }).format(new Date()) + ' · Enugu';
 }
 
 function setSync(message, isError = false) {

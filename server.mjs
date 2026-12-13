@@ -1,9 +1,15 @@
 import { createServer } from 'node:http';
-import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  StorageNotConfiguredError,
+  mutateStore,
+  readStore,
+  storageConfigured,
+  storageMode
+} from './lib/store.mjs';
 import {
   ADDONS,
   BUSINESS,
@@ -25,11 +31,12 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = __dirname;
-const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
-const DATA_FILE = path.join(DATA_DIR, 'bookings.json');
 const PORT = Number(process.env.PORT || 4173);
 const HOST = process.env.HOST || '0.0.0.0';
-const ADMIN_KEY = process.env.ADMIN_KEY || 'festive-admin';
+const DEFAULT_ADMIN_KEY = 'festive-admin';
+const ADMIN_KEY = process.env.ADMIN_KEY || DEFAULT_ADMIN_KEY;
+const DEPLOYED = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const ADMIN_KEY_CONFIGURED = Boolean(process.env.ADMIN_KEY) || !DEPLOYED;
 const MAX_BODY_BYTES = 32 * 1024;
 
 const MIME = {
@@ -54,44 +61,8 @@ const rateBuckets = new Map();
 
 /* ------------------------------------------------------------------ data */
 
-async function ensureStore() {
-  await mkdir(DATA_DIR, { recursive: true });
-  if (!existsSync(DATA_FILE)) {
-    await writeFile(DATA_FILE, JSON.stringify({ bookings: [] }, null, 2), 'utf8');
-  }
-}
-
-async function readStore() {
-  await ensureStore();
-  try {
-    const raw = await readFile(DATA_FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.bookings)) return { bookings: [] };
-    return parsed;
-  } catch (error) {
-    console.error('[store] Could not read bookings, starting empty:', error.message);
-    return { bookings: [] };
-  }
-}
-
-async function writeStore(store) {
-  await ensureStore();
-  const temp = `${DATA_FILE}.${process.pid}.tmp`;
-  await writeFile(temp, JSON.stringify(store, null, 2), 'utf8');
-  await rename(temp, DATA_FILE);
-}
-
-let mutationQueue = Promise.resolve();
-function mutateStore(mutator) {
-  const run = mutationQueue.then(async () => {
-    const store = await readStore();
-    const result = await mutator(store);
-    await writeStore(store);
-    return result;
-  });
-  mutationQueue = run.catch(() => {});
-  return run;
-}
+/* The booking store lives in lib/store.mjs. Locally it is an atomic JSON file;
+ * on Vercel it is Upstash Redis, because the function filesystem is temporary. */
 
 /* ------------------------------------------------------------- utilities */
 
@@ -116,6 +87,17 @@ function html(res, status, body) {
 }
 
 async function readJsonBody(req) {
+  if (Object.prototype.hasOwnProperty.call(req, 'body') && req.body !== undefined) {
+    try {
+      const body = req.body;
+      if (Buffer.isBuffer(body)) return body.length ? JSON.parse(body.toString('utf8')) : {};
+      if (typeof body === 'string') return body.trim() ? JSON.parse(body) : {};
+      if (body && typeof body === 'object') return body;
+    } catch {
+      throw Object.assign(new Error('Invalid JSON body'), { status: 400 });
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -171,7 +153,22 @@ function safeEqual(a = '', b = '') {
 }
 
 function authorized(url) {
-  return safeEqual(url.searchParams.get('key') || '', ADMIN_KEY);
+  return ADMIN_KEY_CONFIGURED && safeEqual(url.searchParams.get('key') || '', ADMIN_KEY);
+}
+
+function adminGuard(res, url) {
+  if (!ADMIN_KEY_CONFIGURED) {
+    json(res, 503, {
+      ok: false,
+      error: 'Admin access is not configured. Set the ADMIN_KEY environment variable and redeploy.'
+    });
+    return false;
+  }
+  if (!authorized(url)) {
+    json(res, 401, { ok: false, error: 'Invalid admin key.' });
+    return false;
+  }
+  return true;
 }
 
 function text(value, max = 200) {
@@ -419,7 +416,7 @@ async function handleApi(req, res, url) {
   }
 
   if (url.pathname === '/api/admin/bookings') {
-    if (!authorized(url)) return json(res, 401, { ok: false, error: 'Invalid admin key.' });
+    if (!adminGuard(res, url)) return;
     const store = await readStore();
     if (req.method === 'GET') {
       const sorted = [...store.bookings].sort((a, b) => {
@@ -446,7 +443,7 @@ async function handleApi(req, res, url) {
 
   const adminMatch = url.pathname.match(/^\/api\/admin\/bookings\/([A-Za-z0-9-]{3,32})$/);
   if (adminMatch) {
-    if (!authorized(url)) return json(res, 401, { ok: false, error: 'Invalid admin key.' });
+    if (!adminGuard(res, url)) return;
     if (req.method !== 'PATCH') return json(res, 405, { ok: false, error: 'Method not allowed.' });
     let body;
     try {
@@ -496,6 +493,14 @@ async function serveStatic(req, res, url) {
     return html(res, 403, '<h1>Forbidden</h1>');
   }
 
+  const relativePath = path.relative(PUBLIC_DIR, filePath).split(path.sep).join('/');
+  const isPublicFile =
+    relativePath === 'index.html' ||
+    relativePath === 'admin.html' ||
+    relativePath === 'robots.txt' ||
+    relativePath.startsWith('assets/');
+  if (!isPublicFile) return html(res, 404, '<h1>Page not found</h1>');
+
   const ext = path.extname(filePath).toLowerCase();
   if (!MIME[ext] || pathname.startsWith('/data/') || pathname.includes('tmp-candidates')) {
     return html(res, 404, '<h1>Page not found</h1>');
@@ -534,7 +539,31 @@ async function serveStatic(req, res, url) {
   }
 }
 
-const server = createServer(async (req, res) => {
+/* --------------------------------------------------------------- handlers */
+
+function handleError(res, error) {
+  if (error instanceof StorageNotConfiguredError) {
+    console.error('[store]', error.message);
+    if (!res.headersSent) return json(res, 503, { ok: false, error: error.message });
+    return res.end();
+  }
+  console.error('[server]', error);
+  if (!res.headersSent) return json(res, 500, { ok: false, error: 'Something went wrong.' });
+  return res.end();
+}
+
+/* Entry point used by the Vercel functions in api/. Only API routes. */
+export async function handleApiRequest(req, res) {
+  try {
+    const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    return await handleApi(req, res, url);
+  } catch (error) {
+    return handleError(res, error);
+  }
+}
+
+/* Full router used by the local Node server: API + static files. */
+export async function handleRequest(req, res) {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   try {
     if (url.pathname.startsWith('/api/')) {
@@ -542,21 +571,39 @@ const server = createServer(async (req, res) => {
     }
     return await serveStatic(req, res, url);
   } catch (error) {
-    console.error('[server]', error);
-    if (!res.headersSent) return json(res, 500, { ok: false, error: 'Something went wrong.' });
-    res.end();
+    return handleError(res, error);
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  const keyHint = process.env.ADMIN_KEY ? 'set via ADMIN_KEY' : 'festive-admin — default, change before launch';
-  console.log(`\n  Clean The World is running`);
-  console.log(`  → http://localhost:${PORT}`);
-  console.log(`  → Admin: http://localhost:${PORT}/admin  (key: ${keyHint})`);
-  console.log(`  → Seasonal offer: ${SEASONAL.enabled ? 'ON' : 'OFF'} (${SEASONAL.startDate} → ${SEASONAL.endDate})\n`);
-});
+const isMain =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-process.on('SIGINT', () => {
-  console.log('\n  Closing up. Sparkle you later.');
-  server.close(() => process.exit(0));
-});
+if (isMain) {
+  const server = createServer(handleRequest);
+
+  server.listen(PORT, HOST, () => {
+    const keyHint = !ADMIN_KEY_CONFIGURED
+      ? 'DISABLED — set ADMIN_KEY in the deployment environment'
+      : process.env.ADMIN_KEY
+        ? 'set via ADMIN_KEY'
+        : 'festive-admin — local default, change before launch';
+    const storage = !storageConfigured()
+      ? 'NOT CONFIGURED — add Upstash Redis in Vercel'
+      : storageMode() === 'redis'
+        ? 'Upstash Redis'
+        : 'data/bookings.json';
+    console.log(`\n  Clean The World is running`);
+    console.log(`  → http://localhost:${PORT}`);
+    console.log(`  → Admin: http://localhost:${PORT}/admin  (key: ${keyHint})`);
+    console.log(`  → Storage: ${storage}`);
+    console.log(`  → Seasonal offer: ${SEASONAL.enabled ? 'ON' : 'OFF'} (${SEASONAL.startDate} → ${SEASONAL.endDate})\n`);
+  });
+
+  const shutdown = () => {
+    console.log('\n  Closing up. Sparkle you later.');
+    server.close(() => process.exit(0));
+  };
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
+}

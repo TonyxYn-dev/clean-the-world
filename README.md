@@ -37,12 +37,48 @@ npm run dev
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `4173` | HTTP port |
-| `HOST` | `0.0.0.0` | Bind address; use `127.0.0.1` behind a local reverse proxy |
-| `ADMIN_KEY` | `festive-admin` | Shared key for the booking desk and admin API |
-| `DATA_DIR` | `./data` | Directory holding `bookings.json`; useful for a mounted volume or tests |
+| `PORT` | `4173` | Local HTTP port |
+| `HOST` | `0.0.0.0` | Local bind address; use `127.0.0.1` behind a local reverse proxy |
+| `ADMIN_KEY` | `festive-admin` locally; required on Vercel | Shared key for the booking desk and admin API |
+| `DATA_DIR` | `./data` | Local directory holding `bookings.json`; useful for a mounted volume or tests |
+| `KV_REST_API_URL` + `KV_REST_API_TOKEN` | — | Upstash Redis REST credentials on Vercel |
+| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | — | Alternative Upstash variable names |
+| `BOOKINGS_KV_KEY` | `clean-the-world:bookings` | Redis key that holds the booking store |
 
-Bookings are written atomically to `data/bookings.json`. Back that file up and keep it on persistent storage. Serverless platforms with an ephemeral filesystem are not suitable unless `DATA_DIR` points at a durable volume.
+On Vercel the admin key has no working default: set `ADMIN_KEY` or the desk and admin API stay disabled. Rate limits are held in memory per function instance, so they are best-effort on serverless.
+
+### Booking storage
+
+| Environment | Storage |
+| --- | --- |
+| Local / self-hosted | Atomic writes to `data/bookings.json`; back that file up and keep it on persistent storage |
+| Vercel with Upstash | Upstash Redis over its REST API |
+| Vercel without Upstash | Booking endpoints return `503` with a setup message instead of losing data |
+
+The store is selected automatically from the environment. Upstash's Vercel Marketplace integration injects `KV_REST_API_URL` and `KV_REST_API_TOKEN`; the native `UPSTASH_REDIS_REST_*` names also work.
+
+---
+
+## Deploy on Vercel
+
+The project is a static site plus five Node functions under `api/`, with no build step and no third-party packages.
+
+1. Push this directory to a Git repository and import it into Vercel.
+2. If the repository contains this project in a subfolder such as `Clean/`, set **Root Directory** to `Clean`.
+3. Choose the **Other** framework preset, leave the build command empty, and keep the output directory at the project root.
+4. Add **Upstash Redis** to the project from the Vercel Marketplace so bookings persist across deployments.
+5. Add an `ADMIN_KEY` environment variable for the booking desk.
+6. Deploy.
+
+From this directory, the CLI equivalent is:
+
+```bash
+npx vercel --prod
+```
+
+`vercel.json` adds the `/admin` rewrite and the same security headers the local server sends. `data/` and `tests/` are excluded from deployments by `.vercelignore`. The API lives at `/api/health`, `/api/availability`, `/api/bookings`, `/api/admin/bookings` and `/api/admin/bookings/:reference`.
+
+The booking diary is stored as one Redis value, guarded by a short-lived lock, which suits a single-desk cleaning business. It is not designed for thousands of simultaneous bookings.
 
 ---
 
@@ -66,7 +102,11 @@ Bookings are written atomically to `data/bookings.json`. Back that file up and k
 ```
 index.html               Public page and inline icon sprite
 admin.html               Booking desk shell and icon sprite
-server.mjs               Static server + booking/admin API
+server.mjs               Static server + booking/admin API router
+lib/store.mjs            Booking storage: local JSON file or Upstash Redis
+api/                     Vercel functions that reuse the API router
+vercel.json              Vercel rewrites and security headers
+.vercelignore            Keeps local data and tests out of deployments
 package.json             start / dev / test scripts
 robots.txt               Keeps the admin desk and API out of search
 assets/
@@ -93,7 +133,7 @@ Edit **`assets/js/services.js`** — it is the single source of truth for both t
 - `SEASONAL` — offer dates, discount, code, copy and ribbon. Set `enabled: false` to switch the offer and seasonal pricing off.
 - `SLOT_TIMES`, `SLOT_CAPACITY`, `BOOKING_WINDOW_DAYS` — diary behaviour.
 
-> **Brand details are live.** WhatsApp and phone: `+234 915 406 4903`; email: `cleantheworld426@gmail.com`; Instagram: `@cleantheworld0`; TikTok: `@cleantheworld5`. The address is shown as `Lagos, Nigeria` — add a full street address in `BUSINESS.address` if you want one published. House cleaning starts at ₦15,000 for a normal clean and ₦20,000 for a deep clean; the size multiplier applies to both.
+> **Brand details are live.** WhatsApp and phone: `+234 915 406 4903`; email: `cleantheworld426@gmail.com`; Instagram: `@cleantheworld0`; TikTok: `@cleantheworld5`. The address is `Berlima Building, UNN, Enugu, Nigeria`, and the published service areas are centred on Nsukka and Enugu. House cleaning starts at ₦15,000 for a normal clean and ₦20,000 for a deep clean; the size multiplier applies to both.
 
 Copy, imagery and section content live in `index.html`; visual tokens (navy, ice blue, gold, radii, shadows) live at the top of `assets/css/styles.css` and `assets/css/admin.css`. The logo assets are `assets/img/logo-emblem.jpg`, `logo-clean-the-world.webp` and `favicon.png`.
 
@@ -127,7 +167,7 @@ Returns `closed`, `capacity` and the slot list with `time`, `label`, `remaining`
   "name": "Ada Okafor",
   "phone": "+234 803 555 0142",
   "email": "ada@example.com",
-  "address": "14 Admiralty Way, Lekki Phase 1, Lagos",
+  "address": "Berlima Building, UNN, Enugu, Nigeria",
   "notes": "Please pay extra attention to the kitchen windows.",
   "consent": true,
   "requestId": "client-generated-uuid"

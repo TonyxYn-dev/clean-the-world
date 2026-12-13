@@ -7,19 +7,19 @@ export const BUSINESS = {
   name: 'Clean The World',
   tagline: 'Cleaning Beyond The Surface',
   currency: 'NGN',
-  city: 'Lagos',
-  region: 'Lagos & surrounding areas',
+  city: 'Enugu',
+  region: 'Enugu & surrounding areas',
   phoneDisplay: '+234 915 406 4903',
   phoneHref: 'tel:+2349154064903',
   whatsappNumber: '2349154064903',
   email: 'cleantheworld426@gmail.com',
-  address: 'Lagos, Nigeria',
+  address: 'Berlima Building, UNN, Enugu, Nigeria',
   hours: [
     { days: 'Monday – Friday', time: '8:00 am – 6:00 pm' },
     { days: 'Saturday', time: '8:00 am – 5:00 pm' },
     { days: 'Sunday', time: 'Closed' }
   ],
-  serviceAreas: ['Lekki', 'Ikoyi', 'Victoria Island', 'Ikeja', 'Yaba', 'Surulere', 'Ajah', 'Gbagada'],
+  serviceAreas: ['Nsukka', 'Enugu city', 'GRA', 'Independence Layout', 'New Haven', 'Ogui', 'Trans-Ekulu', 'Uwani'],
   socials: [
     {
       label: 'Instagram',
