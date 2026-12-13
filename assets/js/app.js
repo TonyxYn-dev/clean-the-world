@@ -23,6 +23,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const seasonOn = isSeasonActive(todayISO());
 const SNOW_KEY = 'ctw-snow';
+const STORAGE_DOWN_MESSAGE = `Online booking is temporarily unavailable. Please WhatsApp ${BUSINESS.phoneDisplay} and we'll reserve your slot.`;
 
 const root = document.documentElement;
 const body = document.body;
@@ -456,7 +457,9 @@ async function loadAvailability() {
       headers: { Accept: 'application/json' }
     });
     const data = await response.json();
-    if (!response.ok || !data.ok) throw new Error(data.error || 'Could not load availability.');
+    if (!response.ok || !data.ok) {
+      throw Object.assign(new Error(data.error || 'Could not load availability.'), { status: response.status });
+    }
 
     state.availability = data;
 
@@ -484,13 +487,26 @@ async function loadAvailability() {
   } catch (error) {
     if (error.name === 'AbortError') return;
     state.availability = null;
-    slotOptions.innerHTML = `
-      <div class="slot-error">
-        <p>We couldn't load live times just now.</p>
-        <button type="button" class="quick-date" data-retry-slots>Try again</button>
-      </div>
-    `;
-    setSlotMessage('Please retry, or call us and we\u2019ll find you a slot.', true);
+    const storageDown = error.status === 503 || /storage is not configured/i.test(error.message);
+    slotOptions.innerHTML = storageDown
+      ? `
+        <div class="slot-error">
+          <p>Online booking is temporarily unavailable.</p>
+          <a class="quick-date" href="https://wa.me/${BUSINESS.whatsappNumber}" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+        </div>
+      `
+      : `
+        <div class="slot-error">
+          <p>We couldn't load live times just now.</p>
+          <button type="button" class="quick-date" data-retry-slots>Try again</button>
+        </div>
+      `;
+    setSlotMessage(
+      storageDown
+        ? 'Please WhatsApp us and we\u2019ll find you a slot while we restore online booking.'
+        : 'Please retry, or call us and we\u2019ll find you a slot.',
+      true
+    );
   }
 }
 
@@ -772,11 +788,14 @@ async function submitBooking() {
     }
     renderSuccess(data.booking);
   } catch (error) {
+    const storageDown = error.status === 503 || /storage is not configured/i.test(error.message);
     formError.hidden = false;
-    formError.textContent = error.message || 'Something went wrong. Please try again or call us.';
+    formError.textContent = storageDown
+      ? STORAGE_DOWN_MESSAGE
+      : error.message || 'Something went wrong. Please try again or call us.';
     setButtonLoading(submitButton, false);
     state.submitting = false;
-    if (/slot|taken|availability/i.test(error.message)) loadAvailability();
+    if (!storageDown && /slot|taken|availability/i.test(error.message)) loadAvailability();
     return;
   }
 

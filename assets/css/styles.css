@@ -3038,6 +3038,11 @@ html.js .reveal-delay-4 { transition-delay: 0.28s; }
   color: var(--danger);
 }
 
+.slot-error .quick-date {
+  display: inline-block;
+  text-decoration: none;
+}
+
 .quote-line dt {
   min-width: 0;
 }
